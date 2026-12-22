@@ -1,0 +1,20 @@
+{
+  "name": "green-flag-club",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:pg": "node test/pg-real.spec.mjs",
+    "test:all": "npm test && npm run test:pg",
+    "migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "razorpay": "^2.9.9"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "embedded-postgres": "^19.0.0-beta.20"
+  }
+}

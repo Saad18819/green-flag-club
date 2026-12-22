@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /thanks.html
+Sitemap: https://thegreenflagclub.netlify.app/sitemap.xml
