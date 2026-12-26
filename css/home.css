@@ -128,3 +128,4 @@ h2.d { font-size:2.25rem; line-height:1.1; } h3.d { font-size:1.5rem; line-heigh
 .mbar.show { transform:none; } .mbar > div { display:flex; align-items:center; justify-content:space-between; gap:1rem; } .mbar p { margin:0; } .mbar .p { font-size:1.5rem; line-height:1.33; } .mbar small { font-size:.875rem; color:rgba(3,38,23,.75); }
 @media (min-width:48rem) { .mbar { display:none; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+.guide .sub a { text-decoration: underline; }

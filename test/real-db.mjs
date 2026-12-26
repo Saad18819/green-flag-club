@@ -10,7 +10,7 @@ export async function pgDbFor() {
   await server.initialise(); await server.start();
   const url = `postgres://gfc:gfc@localhost:${port}/postgres`;
   const db = pgDb(url);
-  const sql = readFileSync(new URL('../db/migrations/001_payments.sql', import.meta.url), 'utf8');
+  const sql = ['001_payments.sql', '002_accounts.sql'].map((f) => readFileSync(new URL(`../db/migrations/${f}`, import.meta.url), 'utf8')).join('\n');
   return {
     db,
     async reset() { await db.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;'); await db.query(sql); },

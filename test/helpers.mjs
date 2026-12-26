@@ -9,6 +9,7 @@ export const CONFIG = Object.freeze({ appEnv: 'development', keyId: 'rzp_test_un
 export async function freshDb() {
   const lite = new PGlite();
   await lite.exec(readFileSync(new URL('../db/migrations/001_payments.sql', import.meta.url), 'utf8'));
+  await lite.exec(readFileSync(new URL('../db/migrations/002_accounts.sql', import.meta.url), 'utf8'));
   return pgliteDb(lite);
 }
 // In-memory stand-in for Razorpay. Failure injection via `.failNext`.

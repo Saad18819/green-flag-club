@@ -1,0 +1,28 @@
+/* Account page. Uses the shared tokens from tokens.css. */
+.acct-grid { display: grid; gap: var(--space-lg); }
+@media (min-width: 48rem) { .acct-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.acct-card { padding: var(--space-lg); }
+.acct-intro { margin: 0 0 var(--space-md); }
+.acct-form { display: grid; gap: var(--space-md); }
+.acct-form .hint { margin-top: var(--space-2xs); }
+.acct-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.acct-msg { margin: 0; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-control, .75rem); font-weight: 700; }
+.acct-msg.is-bad { background: #fde8e4; color: #6b1d12; } .acct-msg.is-ok { background: #def5e7; color: #0b3d22; }
+.acct-foot { margin-top: var(--space-md); text-align: center; }
+.acct-note { margin: 0 0 var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-control, .75rem); background: rgba(253,252,248,.1); }
+.acct-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-xl); }
+.acct-bar h2, .acct-h { margin: 0; }
+.acct-h { margin-bottom: var(--space-md); }
+.acct-orders { list-style: none; margin: 0 0 var(--space-2xl); padding: 0; display: grid; gap: var(--space-md); }
+.acct-order { padding: var(--space-md) var(--space-lg); border-radius: var(--radius-card, 1.5rem); background: var(--color-card); color: var(--color-card-ink); display: grid; gap: var(--space-sm); }
+.acct-order-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+.acct-order .hint, .acct-order p { margin: 0; }
+.acct-order .btn:not(.btn--primary) { color: var(--color-card-ink); border-color: var(--color-card-ink); }
+.acct-ref { font-weight: 800; letter-spacing: .02em; }
+.acct-order-right { display: grid; justify-items: end; gap: var(--space-2xs); }
+.acct-pill { padding: .125rem .625rem; border-radius: 999px; font-size: .8125rem; font-weight: 700; background: #e7e2d4; color: #3b3523; }
+.acct-pill.is-paid { background: #def5e7; color: #0b3d22; } .acct-pill.is-refunded, .acct-pill.is-disputed { background: #fff0c9; color: #5b4300; } .acct-pill.is-expired, .acct-pill.is-cancelled { background: #ece9e3; color: #5b564a; }
+.acct-items { font-size: var(--text-sm); opacity: .85; }
+.acct-danger { margin-top: var(--space-xl); } .acct-danger summary { cursor: pointer; font-weight: 700; }
+.acct-danger[open] summary { margin-bottom: var(--space-md); }
+.pay-receipt h4 { margin: var(--space-md) 0 var(--space-2xs); }

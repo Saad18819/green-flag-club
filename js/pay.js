@@ -23,8 +23,9 @@
   }
 
   // ---------- network (live) ----------
-  async function api(path, { method = 'GET', body, headers = {} } = {}) {
-    const res = await fetch(path, { method, credentials: 'omit', headers: { ...(body ? { 'content-type': 'application/json' } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined });
+  async function api(path, { method = 'GET', body, headers = {}, withSession = false } = {}) {
+    // The session cookie goes only to /api/checkout, so a signed-in customer's order is linked to their account.
+    const res = await fetch(path, { method, credentials: withSession ? 'same-origin' : 'omit', headers: { ...(body ? { 'content-type': 'application/json' } : {}), ...headers }, body: body ? JSON.stringify(body) : undefined });
     let data = null; try { data = await res.json(); } catch { /* non-JSON error page */ }
     if (!res.ok) throw Object.assign(new Error(data?.error || 'request_failed'), { status: res.status, code: data?.error });
     return data;
@@ -119,6 +120,7 @@
       setBusy(false);
     }
     function finish(status, ref) {
+      if (status === 'paid' && DEMO && ctx) window.GFCAccount?.demoRecord?.({ order: ctx.order, payload: ctx.payload, boxName: ctx.boxName, ref });
       if (status === 'paid') { safe.del('gfc-last-order'); show('success', 'Payment received', `Order ${ref} is confirmed. We will message you on WhatsApp with delivery timing.`, ctx ? receipt(ref) : null); setBusy(true); btn.textContent = 'Paid'; }
       else { show('failed', 'This order is closed', `Order ${ref} is ${status}. If money left your account it will be returned. Start a new order to try again.`, retry('OK')); setBusy(false); }
       panel.focus();
@@ -134,7 +136,7 @@
       if (!session || session.fp !== fp) session = { key: newKey(), fp };
       show('working', 'Preparing your order', 'Checking the price with our server.');
       let order;
-      try { order = DEMO ? (await wait(500), demoCreate(payload)) : await api('/api/checkout', { method: 'POST', body: payload, headers: { 'idempotency-key': session.key } }); }
+      try { order = DEMO ? (await wait(500), demoCreate(payload)) : await api('/api/checkout', { method: 'POST', body: payload, headers: { 'idempotency-key': session.key }, withSession: true }); }
       catch (e) {
         const msg = { 422: 'Something in the form needs another look. Check the details and try again.', 429: 'There are a few unpaid orders on this number already. Please try again in a while, or use “Send my order”.', 503: 'Online payment is not switched on yet. Please use “Send my order” and we will send a payment link.', 410: 'This quote expired. Press Pay now again for a fresh price.' }[e.status] || 'We could not reach the payment service. Nothing was charged. Please try again.';
         if (e.status === 410) session = null;

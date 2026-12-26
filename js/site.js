@@ -119,5 +119,16 @@ document.addEventListener('DOMContentLoaded', () => {
       f.querySelector('[type="submit"]').disabled = kept.length < max || !comfort;
     };
     byo.addEventListener('change', sync); sync();
+    // "Order this again" from the account page: put the same box back in the picker.
+    if (new URLSearchParams(location.search).has('reorder')) {
+      let ro = null; try { ro = JSON.parse(sessionStorage.getItem('gfc-reorder')); sessionStorage.removeItem('gfc-reorder'); } catch { ro = null; }
+      const size = ro && byo.querySelector(`[name="size"][value="${ro.tier}"]`);
+      if (size) {
+        size.checked = true; sync();
+        for (const x of picks.querySelectorAll('input')) x.checked = ro.picks.includes(x.dataset.name);
+        const c = [...byo.querySelectorAll('[name="comfort"]')].find((x) => x.dataset.name === ro.comfort); if (c) c.checked = true;
+        sync();
+      }
+    }
   }
 });
