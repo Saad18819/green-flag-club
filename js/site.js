@@ -34,7 +34,7 @@ console.assert((() => { if (!window.GFC) return true; const b = curate({ size: [
 
 document.addEventListener('DOMContentLoaded', () => {
   // Nav bar slides away on scroll down, back on scroll up.
-  const bar = document.querySelector('.bar');
+  const bar = document.querySelector('.bar') || { classList: { toggle() {} } };
   let lastY = scrollY;
   addEventListener('scroll', () => { bar.classList.toggle('is-hidden', scrollY > lastY && scrollY > 240); lastY = scrollY; }, { passive: true });
 
@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (byo) {
     const picks = byo.querySelector('[data-picks]'), count = byo.querySelector('[data-count]'), total = byo.querySelector('[data-total]');
     const f = byo.querySelector('form[name="byo-order"]');
+    { const ps = new URLSearchParams(location.search); for (const k of ['size', 'plan']) { const r = ps.get(k) && byo.querySelector(`[name="${k}"][value="${ps.get(k)}"]`); if (r) r.checked = true; } }
     let max = 4;
     const sync = () => {
       const t = byo.querySelector('[name="size"]:checked').value, p = byo.querySelector('[name="plan"]:checked').value;

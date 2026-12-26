@@ -96,7 +96,7 @@
       lines.append(el('div', { class: 'pay-total' }, el('dt', {}, 'Total paid'), el('dd', {}, inr(b.total_paise))));
       return el('section', { class: 'pay-receipt', 'aria-label': 'Your bill' },
         DEMO ? el('p', { class: 'pay-demo-tag' }, 'DEMO BILL: no real payment was made') : null,
-        el('h3', {}, 'The Green Flag Club'),
+        el('h3', {}, 'Green Flag Society'),
         el('p', { class: 'hint' }, 'Bill / payment receipt'),
         el('dl', { class: 'pay-lines' }, row('Order', ref), row('Date', when.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })), row('Paid by', DEMO ? 'Simulated payment' : (ctx.paymentId ? `Razorpay ${ctx.paymentId}` : 'Razorpay'))),
         el('p', { class: 'pay-title' }, "What's in the box"),
@@ -161,7 +161,7 @@
       try { await loadRazorpay(); } catch { show('failed', 'Secure payment could not load', 'Your browser or network blocked it. Nothing was charged. Try again, or use “Send my order”.', retry()); return setBusy(false); }
       const rz = new window.Razorpay({
         key: order.razorpay.key_id, order_id: order.razorpay.order_id, amount: order.razorpay.amount, currency: order.razorpay.currency,
-        name: 'The Green Flag Club', description: 'Period care box', theme: { color: '#0b5233' },
+        name: 'Green Flag Society', description: 'Period care box', theme: { color: '#0b5233' },
         handler: async (r) => {
           if (ctx) ctx.paymentId = r.razorpay_payment_id;
           show('working', 'Confirming your payment', 'Do not close this page or pay again.');

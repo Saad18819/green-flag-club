@@ -18,7 +18,7 @@
   --nav-h: 72px;
   --color-on-card-2: oklch(42% 0.05 160);
   --color-card-rule: oklch(86% 0.02 120);
-  --brand-mint: oklch(86% 0.09 160);
+  --brand-mint: #9ce4bd;
   --brand-gold: oklch(76% 0.14 80);
 }
 .lg-pole { fill: var(--color-ink-2); } .lg-flag { fill: var(--brand-mint); } .lg-heart { fill: var(--color-paper-3); } .lg-ball { fill: var(--brand-gold); }
